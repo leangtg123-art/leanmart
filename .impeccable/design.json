@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-20T20:28:38Z",
+  "title": "Design System: Leanmart",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Lean Orange", "canonical": "oklch(60% 0.25 35)" },
+      "neutral-bg": { "role": "background", "displayName": "Deep Space Background", "canonical": "oklch(15% 0.005 280)" },
+      "neutral-surface": { "role": "surface", "displayName": "Surface Dark", "canonical": "oklch(18% 0.005 280)" },
+      "neutral-card": { "role": "card", "displayName": "Card Dark", "canonical": "oklch(22% 0.005 280)" },
+      "border": { "role": "border", "displayName": "Cyber Border", "canonical": "oklch(26% 0.005 280)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Title", "purpose": "App headings and brand marks" },
+      "body": { "displayName": "Body Sans", "purpose": "Standard list item text and forms" }
+    },
+    "shadows": [
+      { "name": "active-glow", "value": "0 0 10px rgba(250, 93, 25, 0.25)", "purpose": "State glow under focused or active element." }
+    ],
+    "motion": [
+      { "name": "ios-slide", "value": "transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Slide entry animation for sheets." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Call-to-action button for form submission and primary user goals.",
+      "html": "<button class=\"ds-btn-primary\">Simpan Produk</button>",
+      "css": ".ds-btn-primary { background: #FA5D19; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(250, 93, 25, 0.25); } .ds-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(250, 93, 25, 0.4); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-sec",
+      "description": "For secondary controls, like flash toggle or manual entry overrides.",
+      "html": "<button class=\"ds-btn-sec\">Flash Kamera</button>",
+      "css": ".ds-btn-sec { background: #18181C; border: 1px solid #24242A; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 6px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; } .ds-btn-sec:hover { border-color: #FA5D19; background-color: rgba(250, 93, 25, 0.05); }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Displays individual product items in lists with action items.",
+      "html": "<div class=\"ds-product-item\"><div class=\"ds-img-wrapper\"><i class=\"fa-solid fa-box\"></i></div><div class=\"ds-details\"><h4 class=\"ds-name\">Susu UHT Chocolate 1L</h4><span class=\"ds-price\">Rp 18.500</span></div></div>",
+      "css": ".ds-product-item { display: flex; gap: 14px; align-items: center; background: #18181C; border: 1px solid #24242A; padding: 12px 14px; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; } .ds-img-wrapper { width: 54px; height: 54px; border-radius: 8px; background: #121214; border: 1px solid #24242A; display: flex; align-items: center; justify-content: center; color: #8F8F95; } .ds-details { display: flex; flex-direction: column; gap: 2px; } .ds-name { font-size: 13px; font-weight: 700; color: #FFFFFF; } .ds-price { font-size: 11px; color: #8F8F95; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Neon Command Center",
+    "overview": "Leanmart is designed as a high-density, precise inventory tool with a dark cybernetic backdrop and glowing interactive accents. The interface mirrors a control dashboard, built specifically for convenience store operators who require split-second scanning feedback and clear shelf-life status visibility.",
+    "keyCharacteristics": [
+      "Dark cybernetic backdrop with high contrast typography.",
+      "Utility-first status coloring (red for expiration, orange for warnings, green for safety).",
+      "Smooth momentum scrolling and tactile haptic/audio responses."
+    ],
+    "rules": [
+      { "name": "The Accent Rarity Rule", "body": "The primary Lean Orange accent is used on <=10% of any given screen area. Its scarcity ensures that interactive focal points stand out immediately.", "section": "colors" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest with thin border dividers. Glowing shadows appear only as a response to state shifts (e.g. hover, focused inputs, or active alerts).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use OKLCH color scaling for status indicators to maintain consistent perceptual lightness.",
+      "Do limit the corner radius of cards and fields to a maximum of 12px.",
+      "Do ensure all main scrolling viewports utilize inertial momentum scrolling."
+    ],
+    "donts": [
+      "Don't use border-left or border-right greater than 1px as a colored stripe on cards.",
+      "Don't use gradient text or glassmorphism as a default background decoration.",
+      "Don't use soft wide drop shadows (blur >= 16px) combined with borders on the same element."
+    ]
+  }
+}
